@@ -1,0 +1,39 @@
+{
+    "montres": [
+        { "name": "Montre Sport", "price": 10, "image": "montre1.jpg" },
+        { "name": "Montre Élégante", "price": 10, "image": "montre2.jpg" },
+        { "name": "Montre Sport", "price": 15, "image": "montre4.jpg" },
+        { "name": "Montre Élégante", "price": 10, "image": "montre5.jpg" },
+        { "name": "Montre Classique", "price": 15, "image": "montre6.jpg" },
+        { "name": "Montre Sport", "price": 10, "image": "montre7.jpg" },
+        { "name": "Montre Élégante", "price": 10, "image": "montre8.jpg" },
+        { "name": "Montre Classique", "price": 10, "image": "montre9.jpg" },
+        { "name": "Montre Sport", "price": 20, "image": "montre10.jpg" },
+        { "name": "Montre Sport", "price": 20, "image": "montre11.jpg" },
+        { "name": "Montre Élégante", "price": 10, "image": "montre12.jpg" },
+        { "name": "Montre Élégante", "price": 20, "image": "montre13.jpg" },
+        { "name": "Montre Classique", "price": 10, "image": "montre14.jpg" },
+        { "name": "Montre Stylé", "price": 20, "image": "montre15.jpg" },
+        { "name": "Montre Élégante", "price": 20, "image": "montre16.jpg" },
+        { "name": "Montre Stylé", "price": 20, "image": "montre17.jpg" }
+    ],
+
+    "parfums": [
+        { "name": "Parfums Femmes", "price": 15, "image": "parfums1.jpg" },
+        { "name": "Parfums Mixtes", "price": 10, "image": "parfums2.jpg" },
+        { "name": "Parfums Femmes", "price": 25, "image": "parfums3.jpg" },
+        { "name": "Parfums Hommes", "price": 15, "image": "parfums.jpg" },
+        { "name": "Parfums Mixtes", "price": 10, "image": "parfums5.jpg" },
+        { "name": "Parfums Femmes", "price": 15, "image": "parfums6.jpg" },
+        { "name": "Parfums Hommes", "price": 10, "image": "parfums7.jpg" },
+        { "name": "Parfums Hommes", "price": 15, "image": "parfums8.jpg" },
+        { "name": "Parfums Femmes", "price": 10, "image": "parfums9.jpg" },
+        { "name": "Parfums Mixtes", "price": 20, "image": "parfums10.jpg" },
+        { "name": "Parfums Femmed", "price": 15, "image": "parfums11.jpg" },
+        { "name": "Parfums Hommes", "price": 10, "image": "parfums12.jpg" },
+        { "name": "Parfums Mixtes", "price": 10, "image": "parfums13.jpg" },
+        { "name": "Parfums Femmes", "price": 15, "image": "parfums14.jpg" },
+        { "name": "Parfums Hommes", "price": 4, "image": "parfums15.jpg" },
+        { "name": "Parfums Hommes", "price": 10, "image": "parfums16.jpg" }
+    ]
+}

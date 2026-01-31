@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KNG Store 🧺🛒</title>
+
+    <!-- Polices -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: #000;
+            color: #fff;
+        }
+        
+        #salutation {
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            margin: 25px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            animation: fadeIn 1s ease;
+        }
+        
+        #salutation-icon {
+            font-size: 26px;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+        }
+        
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #ffcc00;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #fff;
+        }
+        
+        @media(max-width:768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                gap: 15px;
+                background: #111;
+                padding: 20px;
+                position: absolute;
+                top: 70px;
+                right: 20px;
+                border-radius: 10px;
+            }
+            nav ul.show {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+        }
+        
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 60vh;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 55%;
+        }
+        
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+        }
+        
+        .hero-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            z-index: 2;
+        }
+        
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 60px;
+            margin: 0 0 20px 0;
+            letter-spacing: 2px;
+        }
+        
+        .hero-text p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            background-color: #ffcc00;
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #fff;
+            transform: scale(1.05);
+        }
+        
+        .catalogue {
+            padding: 80px 20px 50px 20px;
+            background-color: #111;
+            text-align: center;
+        }
+        
+        .catalogue h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 35px;
+            margin-bottom: 40px;
+            color: #ffcc00;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            justify-items: center;
+        }
+        
+        .card {
+            background-color: #000;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(255, 204, 0, 0.4);
+        }
+        
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        
+        .card h3 {
+            margin: 10px 0 5px 0;
+            color: #fff;
+            font-size: 16px;
+        }
+        
+        .price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffcc00;
+            margin: 10px 0;
+        }
+        
+        .buy-btn {
+            background: #28a745;
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .buy-btn:hover {
+            background: #1ebe57;
+            transform: scale(1.05);
+        }
+        
+        .premium-infos {
+            background: #0e0e0e;
+            padding: 50px 10px;
+        }
+        
+        .premium-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .premium-card {
+            background: #000;
+            border: 1px solid #2a2a2a;
+            border-radius: 18px;
+            padding: 20px;
+            flex: 1 1 250px;
+            transition: all 0.4s ease;
+        }
+        
+        .premium-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 30px rgba(255, 204, 0, 0.35);
+            border-color: #ffcc00;
+        }
+        
+        .premium-card h3 {
+            color: #ffcc00;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .premium-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #333;
+            font-size: 14px;
+        }
+        
+        .delivery-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 15px;
+        }
+        
+        .delivery-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        
+        .delivery-list li i {
+            color: #ffcc00;
+            width: 25px;
+            text-align: center;
+        }
+        
+        .payment-box {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .payment {
+            padding: 8px 12px;
+            border-radius: 25px;
+            font-weight: bold;
+            color: #000;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.3s;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        
+        .payment:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+        
+        .orange {
+            background: #ff7900;
+            color: #fff;
+        }
+        
+        .airtel {
+            background: #e60000;
+            color: #fff;
+        }
+        
+        .vodacom {
+            background: #3b5998;
+            color: #fff;
+        }
+        
+        .cart-toggle-btn {
+            position: fixed;
+            top: 70px;
+            right: 15px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #28a745;
+            color: #fff;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 0 12px rgba(40, 167, 69, 0.6);
+            transition: background 0.3s, transform 0.3s;
+        }
+        
+        .cart-toggle-btn:hover {
+            background: #1ebe57;
+            transform: scale(1.1);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #fff;
+            color: red;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .cart-box {
+            position: fixed;
+            top: 100px;
+            right: 10px;
+            width: 260px;
+            max-height: 400px;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 15px;
+            color: #fff;
+            z-index: 999;
+            display: none;
+            overflow: auto;
+        }
+        
+        #whatsapp-link button {
+            background: #25D366;
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        #whatsapp-link button:hover {
+            background: #1ebe57;
+            transform: scale(1.05);
+        }
+        
+        #commune {
+            background: #ffcc00;
+            color: #000;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        
+        #commune option[value="Choisy"] {
+            background: #ff7900;
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .stars {
+            color: #ffcc00;
+            font-weight: bold;
+            text-shadow: 0 0 5px #fff;
+        }
+        
+        .review {
+            background: #0f0f0f;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .review span {
+            font-weight: bold;
+        }
+        
+        .stars {
+            color: #ffcc00;
+            text-shadow: 0 0 6px rgba(255, 204, 0, 0.8);
+        }
+        /* ======= Lightbox ======= */
+        
+        #lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        
+        #lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 15px;
+        }
+        
+        @media(max-width:768px) {
+            .hero {
+                height: 50vh;
+            }
+            .hero img {
+                object-position: center 60%;
+            }
+            #salutation {
+                font-size: 18px;
+            }
+            #salutation-icon {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2 id="salutation"><span id="salutation-icon">👋</span><span id="salutation-text"></span></h2>
+
+    <header>
+        <div class="logo">KNG Store🧺🛒</div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <nav>
+            <ul id="nav-links">
+                <li><a href="#">Accueil</a></li>
+                <li><a href="#catalogue-montre">Montre</a></li>
+                <li><a href="#catalogue-parfums">Parfums</a></li>
+                <li><a href="#">Sport</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <img src="image.jpg" alt="KNG Store">
+        <div class="hero-text">
+            <h1>KNG Store 🧺🛒</h1>
+            <p>Le style et l'élégance à fleur de peau</p>
+            <a href="#catalogue-montre" class="btn">Voir les montres</a>
+            <a href="#catalogue-parfums" class="btn">Voir les parfums</a>
+
+        </div>
+    </section>
+
+    <section id="catalogue-montre" class="catalogue">
+        <h2>⌚ Montres</h2>
+        <div class="grid" id="montre-grid"></div>
+    </section>
+
+    <section id="catalogue-parfums" class="catalogue">
+        <h2>🌸 Parfums</h2>
+        <div class="grid" id="parfums-grid"></div>
+    </section>
+
+    <section class="premium-infos">
+        <div class="premium-container">
+            <div class="premium-card">
+                <h3>🕒 Horaires d’ouverture</h3>
+                <table class="premium-table">
+                    <tr>
+                        <td>Lundi – Vendredi</td>
+                        <td>08h00 – 20h00</td>
+                    </tr>
+                    <tr>
+                        <td>Samedi</td>
+                        <td>09h00 – 18h00</td>
+                    </tr>
+                    <tr>
+                        <td>Dimanche</td>
+                        <td>Fermé</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="premium-card">
+                <h3>⭐ Avis Clients</h3>
+                <div class="reviews"></div>
+            </div>
+            <div class="premium-card">
+                <h3>🚚 Livraisons & Paiement</h3>
+                <ul class="delivery-list">
+                    <li><i class="fas fa-truck"></i> Livraison standard – 1 à 2 jours</li>
+                    <li><i class="fas fa-shipping-fast"></i> Livraison express – 12 à 19h</li>
+                    <li><i class="fas fa-store"></i> Retrait en magasin gratuit</li>
+                </ul>
+                <div class="payment-box">
+                    <span class="payment orange"><i class="fas fa-credit-card"></i> Orange Money</span>
+                    <span class="payment airtel"><i class="fas fa-mobile-alt"></i> Airtel Money</span>
+                    <span class="payment vodacom"><i class="fab fa-paypal"></i> Vodacom</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-toggle-btn" onclick="toggleCartBox()">
+        🛒
+        <div class="cart-count" id="cart-count">0</div>
+    </div>
+
+    <div class="cart-box" id="cart-box">
+        <h3>🛒 Panier</h3>
+        <ul id="cart-items"></ul>
+        <select id="commune" onchange="updateCart();">
+    <option value="">Choisir la commune</option>
+    <option value="Gombe">Gombe</option>
+    <option value="Lingwala">Lingwala</option>
+    <option value="Kintambo">Kintambo</option>
+    <option value="Ngaliema">Ngaliema</option>
+    <option value="Masina">Masina</option>
+    <option value="Kimbanseke">Kimbanseke</option>
+    <option value="Mont-Ngafula">Mont-Ngafula</option>
+    <option value="Bandalungwa">Bandalungwa</option>
+    <option value="Bumbu">Bumbu</option>
+    <option value="Kalamu">Kalamu</option>
+    <option value="Kasa-Vubu">Kasa-Vubu</option>
+    <option value="Kimwenza">Kimwenza</option>
+    <option value="Kisenso">Kisenso</option>
+    <option value="Lemba">Lemba</option>
+    <option value="Limete">Limete</option>
+    <option value="Makala">Makala</option>
+    <option value="Maluku">Maluku</option>
+    <option value="Matete">Matete</option>
+    <option value="Ngiri-Ngiri">Ngiri-Ngiri</option>
+    <option value="Nsele">Nsele</option>
+    <option value="Selembao">Selembao</option>
+    <option value="Tshangu">Tshangu</option>
+</select>
+        <p>🚚 Livraison : $<span id="delivery-fee">0</span></p>
+        <h3>Total : $<span id="cart-total">0</span></h3>
+        <a id="whatsapp-link" target="_blank"><button>📲 Commander sur WhatsApp</button></a>
+    </div>
+
+    <!-- Lightbox pour agrandir les images -->
+    <div id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Agrandir le produit">
+    </div>
+
+    <script>
+        // ======= SALUTATIONS =======
+        const salutations = ["Bienvenue chez KNG Store !", "Découvrez nos montres et parfums exclusifs !", "Profitez des meilleures offres !"];
+        let index = 0;
+
+        function rotateSalutation() {
+            document.getElementById("salutation-text").textContent = salutations[index];
+            index = (index + 1) % salutations.length;
+        }
+        rotateSalutation();
+        setInterval(rotateSalutation, 4000);
+
+        // ======= MENU =======
+        function toggleMenu() {
+            document.getElementById("nav-links").classList.toggle("show");
+        }
+
+        // ======= PANIER =======
+        let cart = [];
+        const deliveryFees = {
+            Gombe: 5,
+            Lingwala: 4,
+            Kintambo: 4,
+            Ngaliema: 6,
+            Masina: 7,
+            Kimbanseke: 8,
+            "Mont-Ngafula": 5,
+            Bandalungwa: 5,
+            Bumbu: 6,
+            Kalamu: 5,
+            "Kasa-Vubu": 4,
+            Kimwenza: 7,
+            Kisenso: 6,
+            Lemba: 5,
+            Limete: 6,
+            Makala: 7,
+            Maluku: 8,
+            Matete: 6,
+            "Ngiri-Ngiri": 5,
+            Nsele: 7,
+            Selembao: 6,
+            Tshangu: 8
+        };
+
+        function toggleCartBox() {
+            const box = document.getElementById("cart-box");
+            box.style.display = box.style.display === "block" ? "none" : "block";
+        }
+
+        function addToCart(name, price) {
+            const item = cart.find(i => i.name === name);
+            if (item) {
+                item.qty++;
+            } else {
+                cart.push({
+                    name,
+                    price,
+                    qty: 1
+                });
+            }
+            updateCart();
+        }
+
+        function removeFromCart(i) {
+            cart.splice(i, 1);
+            updateCart();
+        }
+
+        function updateCartCount() {
+            document.getElementById("cart-count").textContent = cart.reduce((a, b) => a + b.qty, 0);
+        }
+
+        function updateCart() {
+            const list = document.getElementById("cart-items");
+            list.innerHTML = "";
+            let total = 0;
+            cart.forEach((item, i) => {
+                total += item.price * item.qty;
+                list.innerHTML += `<li>${item.name} x${item.qty} = $${item.price*item.qty} <button onclick="removeFromCart(${i})">✖</button></li>`;
+            });
+            const commune = document.getElementById("commune").value;
+            const delivery = deliveryFees[commune] || 0;
+            document.getElementById("delivery-fee").textContent = delivery;
+            total += delivery;
+            document.getElementById("cart-total").textContent = total;
+            let message = "🛍️ COMMANDE KNG Store\n";
+            cart.forEach(i => {
+                message += `• ${i.name} x${i.qty} = $${i.price*i.qty}\n`;
+            });
+            if (commune) message += `\n🚚 Livraison (${commune}) : $${delivery}`;
+            message += `\n💰 TOTAL : $${total}`;
+            document.getElementById("whatsapp-link").href = "https://wa.me/243979950158?text=" + encodeURIComponent(message);
+            updateCartCount();
+        }
+
+        // ======= WHATSAPP =======
+        document.getElementById("whatsapp-link").addEventListener("click", function(e) {
+            const commune = document.getElementById("commune").value;
+            if (commune === "") {
+                alert("⚠️ Veuillez sélectionner une commune !");
+                e.preventDefault();
+                return;
+            }
+            if (cart.length === 0) {
+                alert("⚠️ Votre panier est vide !");
+                e.preventDefault();
+                return;
+            }
+            setTimeout(() => {
+                cart = [];
+                updateCart();
+                document.getElementById("commune").value = "";
+                toggleCartBox();
+                alert("✅ Votre commande a été envoyée !");
+            }, 100);
+        });
+
+        // ======= AVIS CLIENTS =======
+        const reviews = [{
+            name: "Jean D.",
+            stars: 5,
+            comment: "Belle montre et de très bonne qualité."
+        }, {
+            name: "Sophie M.",
+            stars: 4,
+            comment: "Très confortable mais un peu cher."
+        }, {
+            name: "Ali K.",
+            stars: 5,
+            comment: "Livraison rapide et service top !"
+        }];
+        const reviewContainer = document.querySelector(".reviews");
+        reviewContainer.innerHTML = "";
+        reviews.forEach(r => {
+            const stars = "★".repeat(r.stars) + "☆".repeat(5 - r.stars);
+            reviewContainer.innerHTML += `<div class="review"><div><span>${r.name}</span><span class="stars">${stars}</span></div><p>${r.comment}</p></div>`;
+        });
+
+        // ======= CHARGEMENT PRODUITS JSON =======
+        fetch('products.json')
+            .then(res => res.json())
+            .then(data => {
+                const sections = {
+                    montres: "montre-grid",
+                    parfums: "parfums-grid"
+                };
+                for (const key in sections) {
+                    const grid = document.getElementById(sections[key]);
+                    grid.innerHTML = "";
+                    data[key].forEach(p => {
+                        grid.innerHTML += `<div class="card"><img src="${p.image}" alt="${p.name}"><h3>${p.name}</h3><p class="price">${p.price} $</p><button class="buy-btn">🛒 Acheter</button></div>`;
+                    });
+                }
+
+                // ======= Ajouter le click sur images pour lightbox =======
+                document.querySelectorAll('.card img').forEach(img => {
+                    img.addEventListener('click', () => {
+                        document.getElementById('lightbox-img').src = img.src;
+                        document.getElementById('lightbox').style.display = 'flex';
+                    });
+                });
+
+                // Boutons acheter
+                document.querySelectorAll('.buy-btn').forEach(btn => {
+                    btn.addEventListener('click', e => {
+                        const card = e.target.closest('.card');
+                        const name = card.querySelector('h3').textContent;
+                        const price = parseFloat(card.querySelector('.price').textContent);
+                        addToCart(name, price);
+                    });
+                });
+            });
+
+        // ======= FERMER LIGHTBOX =======
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        updateCart();
+    </script>
+</body>
+
+</html>
+<strong>Livraison par tout à Kinshasa🚚</strong>
